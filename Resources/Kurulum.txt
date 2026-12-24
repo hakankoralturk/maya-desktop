@@ -1,0 +1,23 @@
+MAYA · masaüstünde yaşayan kedi
+
+KURULUM
+1. Maya'yı yandaki Applications (Uygulamalar) klasörüne sürükle.
+2. Uygulamalar klasöründen Maya'yı aç.
+
+İLK AÇILIŞTA "Apple doğrulayamadı" UYARISI ÇIKARSA
+Maya, Apple'ın ücretli geliştirici programıyla onaylatılmadığı için macOS
+ilk açılışta bir kez izin ister:
+1. Uyarıda "Bitti"yi seç.
+2. Sistem Ayarları → Gizlilik ve Güvenlik'i aç, aşağı in.
+3. Maya satırının yanındaki "Yine de Aç"a tıkla ve onayla.
+Bunu yalnızca bir kez yaparsın.
+
+KULLANIM
+- Menü çubuğundaki kedi başına tıkla: panel. Sağ tıkla: menü.
+- Maya'ya tıkla: sev, uyuyorsa uyandır. Sürükle: taşı.
+- Kapatmak için: sağ tık → Çık.
+
+KALDIRMA
+Maya'yı kapat, Uygulamalar klasöründen Çöp Sepeti'ne taşı.
+
+macOS 14 ve üstü. Apple Silicon ve Intel. İnternete bağlanmaz, izin istemez.
