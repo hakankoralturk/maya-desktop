@@ -98,10 +98,14 @@ Kedi hazır çizimlerden oluşmaz; her karede vektör olarak, tepeden bakışla 
 
 </details>
 
+## Lisans
+
+[MIT](LICENSE): kullanabilir, değiştirebilir ve paylaşabilirsin; telif notunu koruman yeterli.
+
 ## In English
 
 Maya is a calico cat that lives on your Mac desktop: she wanders, follows your mouse, plays with
 a ball of yarn and naps in corners. The interface is in Turkish. Download the DMG from
 [Releases](../../releases/latest) and drag Maya to Applications. The app is not notarized, so on
 first launch go to *System Settings → Privacy & Security* and choose *Open Anyway*. It makes no
-network connections and needs no permissions.
+network connections and needs no permissions. MIT licensed.
