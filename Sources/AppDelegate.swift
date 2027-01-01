@@ -589,19 +589,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         forceRender = false
 
         let size = CGSize(width: AppDelegate.catSize.width * s, height: AppDelegate.catSize.height * s)
-        let desired = cat.pos - CGPoint(size.width / 2, size.height / 2)
-        let bs = catPanel.backingScaleFactor
-        let snapped = CGPoint((desired.x * bs).rounded(.down) / bs, (desired.y * bs).rounded(.down) / bs)
-        if catPanel.frame.origin != snapped || catPanel.frame.size != size {
-            catPanel.setFrame(CGRect(origin: snapped, size: size), display: false)
-        }
-        catView.center = cat.pos - snapped
+        catView.center = catPanel.place(center: cat.pos, size: size)
         catView.frameData = frame
         catView.catScale = s
         catView.heading = state.heading
         catView.liftScale = state.liftScale
         catView.landSquash = state.landSquash
-        catView.origin = snapped
+        catView.origin = catPanel.frame.origin
         effects.bubbleAnchor = cat.headWorld() + CGPoint(0, 16 * s)
         effects.bubbleSide = cos(cat.heading) >= 0 ? 1 : -1
         if catView.render() { perfDrawn += 1 } else { forceRender = true }   // sonraki karede yeniden dene

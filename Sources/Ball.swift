@@ -117,6 +117,8 @@ final class Ball {
     private var idle: Double = 0
     fileprivate var held = false
     private var holdAt = CGPoint.zero
+    /// Son kare çizilemediyse (tamponlar meşguldü) bir sonrakinde yeniden çizilir.
+    private var pending = false
 
     static let baseSize = CGSize(width: 96, height: 96)
     private static let links = 9, linkLength: CGFloat = 3.6
@@ -180,7 +182,7 @@ final class Ball {
         let f = CGFloat(dt), s = scale
         let was = isAnimating
         if inUse || held { idle = 0 } else { idle += dt }
-        if idle > 40 { shown = false }
+        if idle > 120 { shown = false }
 
         let before = center
         if held {
@@ -201,10 +203,12 @@ final class Ball {
         dragThread()
         fade = clamp(fade + (shown ? 1 : -1) * f * 4, 0, 1)
 
-        guard was || isAnimating || center != before else { return }
+        guard was || isAnimating || center != before || pending else { return }
         panel.alphaValue = fade
         layout()
-        if fade == 0 { panel.orderOut(nil) }
+        if shown {
+            if !panel.isVisible { panel.orderFrontRegardless() }
+        } else if fade == 0 { panel.orderOut(nil) }
     }
 
     private func bounce(_ b: CGRect) {
@@ -242,16 +246,9 @@ final class Ball {
     }
 
     func layout() {
-        let size = CGSize(width: Ball.baseSize.width * scale, height: Ball.baseSize.height * scale)
-        let origin = center - CGPoint(size.width / 2, size.height / 2)
-        let bs = panel.backingScaleFactor
-        let snapped = CGPoint((origin.x * bs).rounded() / bs, (origin.y * bs).rounded() / bs)
-        if panel.frame.size != size || panel.frame.origin != snapped {
-            panel.setFrame(CGRect(origin: snapped, size: size), display: false)
-            view.frame = CGRect(origin: .zero, size: size)
-        }
-        view.offset = origin - snapped
-        view.needsDisplay = true
+        let at = panel.place(center: center, size: CGSize(width: Ball.baseSize.width * scale,
+                                                          height: Ball.baseSize.height * scale))
+        pending = !view.render(at: at)
     }
 
     fileprivate func draw(in ctx: CGContext) {
@@ -267,21 +264,29 @@ final class Ball {
 
 final class BallView: NSView {
     weak var ball: Ball?
-    var offset = CGPoint.zero
+    private let canvas = SurfaceCanvas()
     private var press: CGPoint?
     private var dragged = false
     private var trail: [(t: TimeInterval, p: CGPoint)] = []
     var isDragging: Bool { press != nil }
 
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        layer = canvas.layer
+        wantsLayer = true
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
     override var isFlipped: Bool { false }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
-    override func draw(_ dirtyRect: NSRect) {
-        guard let ctx = NSGraphicsContext.current?.cgContext, let ball else { return }
-        ctx.saveGState()
-        ctx.translateBy(x: bounds.midX + offset.x, y: bounds.midY + offset.y)
-        MainActor.assumeIsolated { ball.draw(in: ctx) }
-        ctx.restoreGState()
+    /// Kedi gibi doğrudan katmana çizer. `at`: yumağın görünüm içindeki yeri.
+    func render(at: CGPoint) -> Bool {
+        canvas.render(size: bounds.size, window: window) { ctx in
+            ctx.translateBy(x: at.x, y: at.y)
+            MainActor.assumeIsolated { ball?.draw(in: ctx) }
+        }
     }
 
     override func mouseDown(with event: NSEvent) {

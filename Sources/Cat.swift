@@ -721,8 +721,8 @@ final class Cat {
         if time > nextNap { goNap(w); return }
         if time > nextPlay && e > 30 {
             let r = Double.random(in: 0..<1)
-            if r < 0.55 { beginPlay(w) }
-            else if r < 0.8 { beginZoom(w) }
+            if r < 0.76 { beginPlay(w) }
+            else if r < 0.88 { beginZoom(w) }
             else {
                 nextPlay = time + rnd(150, 330)
                 start(.chaseTail, for: rnd(2.4, 3.8))

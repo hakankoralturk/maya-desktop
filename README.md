@@ -11,7 +11,7 @@ macOS 14 (Sonoma) ve üstü · Apple Silicon ve Intel · Ücretsiz · İnternete
 
 ## Kurulum
 
-1. [İndirme sayfasından](../../releases/latest) **Maya-1.0.dmg** dosyasını indirip aç.
+1. [İndirme sayfasından](../../releases/latest) adı **.dmg** ile biten Maya dosyasını indirip aç.
 2. Maya'yı yanındaki **Applications** klasörüne sürükle.
 3. Uygulamalar klasöründen ya da Spotlight'tan (⌘ Boşluk → "Maya") aç.
 
@@ -76,7 +76,7 @@ git clone https://github.com/hakankoralturk/maya-desktop.git
 cd maya-desktop
 ./build.sh            # build/Maya.app
 ./build.sh install    # Uygulamalar klasörüne kurar ve açar
-./build.sh package    # iki mimarili DMG: build/Maya-1.0.dmg
+./build.sh package    # iki mimarili DMG: build/Maya-<sürüm>.dmg
 ```
 
 Kedi hazır çizimlerden oluşmaz; her karede vektör olarak, tepeden bakışla çizilir.
@@ -93,8 +93,8 @@ Kedi hazır çizimlerden oluşmaz; her karede vektör olarak, tepeden bakışla 
 - Çizimleri görmek: `build/Maya.app/Contents/MacOS/Maya --render-poses pozlar.png`
   (`--render-closeup`, `--render-walk`, `--render-run`, `--render-scene` de var)
 - Kare ve çizim süreleri: `MAYA_PERF=1 build/Maya.app/Contents/MacOS/Maya`
-- Yeni sürüm: `Resources/Info.plist` içindeki sürümü artır, aynı adla etiket gönder
-  (`v1.1`); GitHub Actions kurulum dosyasını üretip yayınlar.
+- Yeni sürüm: `Resources/Info.plist` içindeki sürümü artır, `docs/surum-notu.md` dosyasına
+  notları yaz, aynı adla etiket gönder (`v1.1`); GitHub Actions kurulum dosyasını üretip yayınlar.
 
 </details>
 

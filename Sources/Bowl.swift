@@ -273,16 +273,8 @@ final class Bowl {
     }
 
     func layout() {
-        let s = scale
-        let size = CGSize(width: Bowl.baseSize.width * s, height: Bowl.baseSize.height * s)
-        let origin = center - CGPoint(size.width / 2, size.height / 2)
-        let bs = panel.backingScaleFactor
-        let snapped = CGPoint((origin.x * bs).rounded() / bs, (origin.y * bs).rounded() / bs)
-        if panel.frame.size != size || panel.frame.origin != snapped {
-            panel.setFrame(CGRect(origin: snapped, size: size), display: false)
-            view.frame = CGRect(origin: .zero, size: size)
-        }
-        view.offset = origin - snapped
+        view.center = panel.place(center: center, size: CGSize(width: Bowl.baseSize.width * scale,
+                                                               height: Bowl.baseSize.height * scale))
         view.needsDisplay = true
     }
 
@@ -328,7 +320,7 @@ final class Bowl {
 
 final class BowlView: NSView {
     weak var bowl: Bowl?
-    var offset = CGPoint.zero
+    var center = CGPoint.zero           // kabın görünüm içindeki yeri
     private var pressPoint: CGPoint?
     private var grabOffset = CGPoint.zero
     private var dragged = false
@@ -340,7 +332,7 @@ final class BowlView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext, let bowl else { return }
         ctx.saveGState()
-        ctx.translateBy(x: bounds.midX + offset.x, y: bounds.midY + offset.y)
+        ctx.translateBy(x: center.x, y: center.y)
         MainActor.assumeIsolated {
             ctx.scaleBy(x: bowl.scale, y: bowl.scale)
             bowl.draw(in: ctx)
